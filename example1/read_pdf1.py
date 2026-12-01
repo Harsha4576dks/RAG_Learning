@@ -1,9 +1,21 @@
 from pypdf import PdfReader
 
-reader = PdfReader("sample.pdf")
+try:
+    reader = PdfReader("sample.pdf")
 
-for page_number, page in enumerate(reader.pages, start=1):
-    text = page.extract_text() or ""
+    if reader.is_encrypted:
+        print("This PDF is encrypted")
+    else:
+        print("Total Pages:", len(reader.pages))
 
-    print(f"\n--- Page {page_number} ---")
-    print(text)
+    for page_number, page in enumerate(reader.pages, start=1):
+        text = page.extract_text() or ""
+
+        print(f"\n--- Page {page_number} ---")
+        print(text)
+
+except FileNotFoundError:
+    print("PDF file not found.")
+
+except Exception as e:
+    print("Could not read PDF:", e)
