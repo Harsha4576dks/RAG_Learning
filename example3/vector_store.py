@@ -22,7 +22,7 @@ collection  = client.get_or_create_collection(
 documents = [
     "Python inheritance allows one class to acquire methods from another class.",
     "Python lists store multiple values in a single variable.",
-    "Python functions allow reusable blocks of code."
+    "Python functions allow reusable blocks of code.",
     "Python classes are used to create objects."
 ]
 
