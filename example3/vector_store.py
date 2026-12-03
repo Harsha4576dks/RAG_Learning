@@ -50,3 +50,10 @@ query_response = openai_client.embeddings.create(
 )
 
 query_embedding = query_response.data[0].embedding
+
+results = collection.query(
+    query_embeddings=[query_embedding],
+    n_results=2
+)
+
+print(results["documents"])
