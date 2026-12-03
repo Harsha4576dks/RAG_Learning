@@ -18,3 +18,4 @@ response = client.embeddings.create(
 embedding = response.data[0].embedding
 
 print(embedding)
+print("Total dimensions:", len(embedding))
